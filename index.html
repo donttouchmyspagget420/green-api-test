@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GREEN-API — тестовое задание</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    />
+  </head>
+  <body class="bg-body-tertiary">
+    <main class="container-fluid py-4">
+      <header
+        class="mb-4 d-flex flex-wrap align-items-end justify-content-between gap-2"
+      >
+        <div>
+          <h1 class="h4 mb-1">GREEN-API — тестовое задание</h1>
+          <p class="text-body-secondary mb-0">
+            getSettings · getStateInstance · sendMessage · sendFileByUrl
+          </p>
+        </div>
+        <a
+          class="link-secondary small"
+          href="https://green-api.com/docs/api/"
+          target="_blank"
+          rel="noopener"
+          >Документация GREEN-API</a
+        >
+      </header>
+
+      <div class="row g-4">
+        <!-- Левая колонка: параметры и действия -->
+        <div class="col-lg-5 col-xl-4">
+          <div class="card">
+            <div class="card-body d-flex flex-column gap-3">
+              <section>
+                <h2 class="h6 text-uppercase text-body-secondary mb-3">
+                  Подключение
+                </h2>
+
+                <div class="mb-3">
+                  <label class="form-label" for="idInstance">idInstance</label>
+                  <input
+                    class="form-control"
+                    id="idInstance"
+                    type="text"
+                    inputmode="numeric"
+                    placeholder="1101000000"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label" for="apiTokenInstance"
+                    >ApiTokenInstance</label
+                  >
+                  <input
+                    class="form-control"
+                    id="apiTokenInstance"
+                    type="text"
+                    placeholder="ApiTokenInstance"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                </div>
+
+                <div class="d-grid gap-2">
+                  <button
+                    class="btn btn-outline-primary"
+                    type="button"
+                    data-method="getSettings"
+                  >
+                    getSettings
+                  </button>
+                  <button
+                    class="btn btn-outline-primary"
+                    type="button"
+                    data-method="getStateInstance"
+                  >
+                    getStateInstance
+                  </button>
+                </div>
+              </section>
+
+              <hr class="my-0" />
+
+              <section>
+                <h2 class="h6 text-uppercase text-body-secondary mb-3">
+                  sendMessage
+                </h2>
+
+                <div class="mb-3">
+                  <label class="form-label" for="chatId">chatId</label>
+                  <input
+                    class="form-control"
+                    id="chatId"
+                    type="text"
+                    placeholder="79991234567@c.us"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label" for="message">message</label>
+                  <textarea
+                    class="form-control"
+                    id="message"
+                    rows="3"
+                    placeholder="Текст сообщения"
+                  ></textarea>
+                </div>
+
+                <div class="d-grid">
+                  <button
+                    class="btn btn-primary"
+                    type="button"
+                    data-method="sendMessage"
+                  >
+                    sendMessage
+                  </button>
+                </div>
+              </section>
+
+              <hr class="my-0" />
+
+              <section>
+                <h2 class="h6 text-uppercase text-body-secondary mb-3">
+                  sendFileByUrl
+                </h2>
+
+                <div class="mb-3">
+                  <label class="form-label" for="fileChatId">chatId</label>
+                  <input
+                    class="form-control"
+                    id="fileChatId"
+                    type="text"
+                    placeholder="79991234567@c.us"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label" for="urlFile">urlFile</label>
+                  <input
+                    class="form-control"
+                    id="urlFile"
+                    type="url"
+                    placeholder="https://example.com/image.jpg"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label" for="fileName"
+                    >fileName
+                    <span class="text-body-secondary"
+                      >(необязательно)</span
+                    ></label
+                  >
+                  <input
+                    class="form-control"
+                    id="fileName"
+                    type="text"
+                    placeholder="image.jpg"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label" for="caption"
+                    >caption
+                    <span class="text-body-secondary"
+                      >(необязательно)</span
+                    ></label
+                  >
+                  <input
+                    class="form-control"
+                    id="caption"
+                    type="text"
+                    placeholder="Подпись к файлу"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                </div>
+
+                <div class="d-grid">
+                  <button
+                    class="btn btn-primary"
+                    type="button"
+                    data-method="sendFileByUrl"
+                  >
+                    sendFileByUrl
+                  </button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: результат -->
+        <div class="col-lg-7 col-xl-8">
+          <div class="card h-100">
+            <div
+              class="card-header d-flex align-items-center justify-content-between"
+            >
+              <span class="fw-semibold">Ответ методов</span>
+              <button
+                class="btn btn-sm btn-outline-secondary"
+                type="button"
+                id="clearResult"
+              >
+                Очистить
+              </button>
+            </div>
+            <div class="card-body d-flex flex-column">
+              <textarea
+                class="form-control font-monospace flex-grow-1"
+                id="output"
+                rows="24"
+                readonly
+                placeholder="Здесь появится ответ методов GREEN-API…"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="text-body-secondary small mt-4">
+        Параметры подключения используются только для запросов к GREEN-API и
+        нигде не сохраняются.
+      </footer>
+
+      <script src="script.js"></script>
+    </main>
+  </body>
+</html>
